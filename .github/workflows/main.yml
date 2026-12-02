@@ -30,7 +30,7 @@ jobs:
           node-version: 22
 
       - name: Pasang dependensi
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Build aplikasi SADIP
         run: npm run build
