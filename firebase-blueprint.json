@@ -1,0 +1,938 @@
+{
+  "entities": {
+    "School": {
+      "title": "School",
+      "description": "Data identitas tenant sekolah TK termasuk nama bebas, kepala sekolah, logo, dan tahun ajaran aktif.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "level": {
+          "type": "string",
+          "enum": ["TK", "PAUD", "KB", "RA"]
+        },
+        "principalName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "adminName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "npsn": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 50
+        },
+        "logoDataUrl": {
+          "type": "string",
+          "maxLength": 80000
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "allowTeacherCreateClass": {
+          "type": "boolean"
+        },
+        "weekendDays": {
+          "type": "array",
+          "description": "Hari libur mingguan (0=Minggu, 6=Sabtu)."
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Daftar email Admin Sekolah dan Kepala Sekolah yang berwenang melihat seluruh data sekolah."
+        },
+        "memberEmails": {
+          "type": "array",
+          "description": "Daftar seluruh email anggota sekolah untuk otorisasi akses kalender libur dan tahun ajaran."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "principalName", "npsn", "address", "academicYear", "logoDataUrl", "adminUid", "allowTeacherCreateClass", "weekendDays", "managerEmails", "memberEmails", "status", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna terautentikasi beserta afiliasi schoolId, peran RBAC, dan daftar kelas yang diampu.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "schoolId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "adminUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "inviteId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Daftar email Admin Sekolah dan Kepala Sekolah pada tenant sekolah yang sama."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["super_admin", "school_admin", "principal", "teacher"]
+        },
+        "assignedClassIds": {
+          "type": "array",
+          "description": "Daftar ID kelas yang ditugaskan kepada guru."
+        },
+        "assignedClasses": {
+          "type": "array",
+          "description": "Daftar nama kelas yang ditugaskan kepada guru."
+        },
+        "canEditPastAttendance": {
+          "type": "boolean"
+        },
+        "canCreateClass": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "schoolId", "schoolName", "adminUid", "inviteId", "teacherId", "managerEmails", "role", "assignedClassIds", "assignedClasses", "canEditPastAttendance", "canCreateClass", "active", "createdAt", "updatedAt"]
+    },
+    "Classroom": {
+      "title": "Classroom",
+      "description": "Data kelas dinamis dengan nama bebas dan guru kelas masing-masing, terisolasi per schoolId.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah pemilik akses penuh baca sekolah."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 50
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "teacherName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "teacherEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "teacherEmails": {
+          "type": "array",
+          "description": "Daftar email guru yang berwenang mengelola kelas ini."
+        },
+        "createdByUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdByEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "colorKey": {
+          "type": "string",
+          "enum": ["emerald", "sky", "amber", "orange"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "adminUid", "managerEmails", "name", "academicYear", "teacherId", "teacherName", "teacherEmail", "teacherEmails", "createdByUid", "createdByEmail", "colorKey", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Data master siswa dalam kelas tertentu pada satu tenant sekolah.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "teacherEmails": {
+          "type": "array",
+          "description": "Daftar email guru pengampu kelas siswa ini."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "studentNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 50
+        },
+        "parentName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "inactive"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "adminUid", "managerEmails", "teacherEmails", "name", "studentNumber", "classId", "className", "academicYear", "parentName", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Catatan absensi harian unik per siswa per tanggal (ID: YYYY-MM-DD_studentId).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}_[a-zA-Z0-9_\\-]+$",
+          "maxLength": 150
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "teacherEmails": {
+          "type": "array",
+          "description": "Email guru pengampu kelas ini."
+        },
+        "studentId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "studentNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 30
+        },
+        "classId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "academicYear": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 50
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Hadir", "Sakit", "Izin", "Alpa"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "method": {
+          "type": "string",
+          "enum": ["manual", "qr"],
+          "description": "Metode pencatatan absensi: manual atau pemindaian QR Code."
+        },
+        "recordedByUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "recordedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "adminUid", "managerEmails", "teacherEmails", "studentId", "studentName", "studentNumber", "classId", "className", "academicYear", "date", "status", "notes", "recordedByUid", "recordedByName", "createdAt", "updatedAt"]
+    },
+    "AcademicYearRecord": {
+      "title": "AcademicYearRecord",
+      "description": "Daftar tahun ajaran yang dibuat dan dikelola masing-masing sekolah.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "memberEmails": {
+          "type": "array",
+          "description": "Daftar email anggota sekolah untuk membaca daftar tahun ajaran."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 50
+        },
+        "startDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "adminUid", "managerEmails", "memberEmails", "name", "startDate", "endDate", "isActive", "createdAt", "updatedAt"]
+    },
+    "Holiday": {
+      "title": "Holiday",
+      "description": "Hari libur sekolah atau nasional (ID: schoolId_YYYY-MM-DD).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+_\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 150
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "memberEmails": {
+          "type": "array",
+          "description": "Daftar email anggota sekolah."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "type": {
+          "type": "string",
+          "enum": ["Libur Nasional", "Libur Semester", "Libur Khusus Sekolah", "Libur Kegiatan Tertentu", "Cuti Bersama", "Libur Sekolah"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "adminUid", "managerEmails", "memberEmails", "date", "name", "type", "createdAt", "updatedAt"]
+    },
+    "QrToken": {
+      "title": "QrToken",
+      "description": "Fondasi koleksi token QR absensi per sekolah yang diamankan aturan Firestore (fitur UI QR dibangun terpisah).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "teacherEmails": {
+          "type": "array",
+          "description": "Email guru pengampu kelas terkait."
+        },
+        "classId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "studentId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "tokenHash": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        },
+        "purpose": {
+          "type": "string",
+          "enum": ["student_checkin", "class_session"]
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "used": {
+          "type": "boolean"
+        },
+        "createdByUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "adminUid", "managerEmails", "teacherEmails", "classId", "studentId", "tokenHash", "purpose", "expiresAt", "used", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "TeacherRecord": {
+      "title": "TeacherRecord",
+      "description": "Master data guru dan staf sekolah beserta kelas yang diampu dan status penautan akun Google.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "nip": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["principal", "teacher"]
+        },
+        "linkedUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "assignedClassIds": {
+          "type": "array",
+          "description": "Daftar ID kelas yang diampu guru."
+        },
+        "assignedClassNames": {
+          "type": "array",
+          "description": "Daftar nama kelas yang diampu guru."
+        },
+        "canEditPastAttendance": {
+          "type": "boolean"
+        },
+        "canCreateClass": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "adminUid", "managerEmails", "name", "nip", "phone", "email", "role", "linkedUid", "assignedClassIds", "assignedClassNames", "canEditPastAttendance", "canCreateClass", "active", "createdAt", "updatedAt"]
+    },
+    "StaffInvitation": {
+      "title": "StaffInvitation",
+      "description": "Undangan penautan akun Google untuk Guru atau Kepala Sekolah ke suatu schoolId.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "adminUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["school_admin", "principal", "teacher"]
+        },
+        "assignedClassIds": {
+          "type": "array",
+          "description": "Daftar ID kelas yang ditugaskan."
+        },
+        "assignedClasses": {
+          "type": "array",
+          "description": "Daftar nama kelas yang ditugaskan."
+        },
+        "canEditPastAttendance": {
+          "type": "boolean"
+        },
+        "canCreateClass": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "revoked"]
+        },
+        "acceptedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "schoolName", "adminUid", "managerEmails", "teacherId", "email", "teacherName", "role", "assignedClassIds", "assignedClasses", "canEditPastAttendance", "canCreateClass", "status", "acceptedByUid", "createdAt", "updatedAt"]
+    },
+    "SchoolJoinRequest": {
+      "title": "SchoolJoinRequest",
+      "description": "Permintaan bergabung guru ke sekolah melalui schoolId yang menunggu persetujuan Admin Sekolah atau Kepala Sekolah.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "adminUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "managerEmails": {
+          "type": "array",
+          "description": "Email Admin Sekolah dan Kepala Sekolah."
+        },
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "nip": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "reviewedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reviewedByName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolId", "schoolName", "adminUid", "managerEmails", "uid", "email", "displayName", "nip", "phone", "message", "status", "reviewedByUid", "reviewedByName", "createdAt", "updatedAt"]
+    },
+    "SchoolRegistration": {
+      "title": "SchoolRegistration",
+      "description": "Pendaftaran sekolah baru yang menunggu persetujuan atau ditolak oleh Super Admin sebelum akses produksi aktif.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "schoolName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "level": {
+          "type": "string",
+          "enum": ["TK", "PAUD", "KB", "RA"]
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "principalName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "adminName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "adminEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "whatsapp": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "applicantUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "rejectionReason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "schoolId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reviewedByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "reviewedByName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "schoolName", "level", "address", "principalName", "adminName", "adminEmail", "whatsapp", "applicantUid", "status", "rejectionReason", "schoolId", "reviewedByUid", "reviewedByName", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Koleksi utama sekolah (tenant boundary)."
+    },
+    "/schoolRegistrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/SchoolRegistration" },
+      "description": "Koleksi pendaftaran sekolah baru dengan alur persetujuan Super Admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Koleksi pengguna global dengan schoolId, peran RBAC, dan kelas yang diampu."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/Classroom" },
+      "description": "Koleksi kelas dinamis lintas tenant yang diisolasi melalui schoolId."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Koleksi siswa yang terikat pada schoolId dan classId."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Koleksi absensi harian dengan ID komposit YYYY-MM-DD_studentId dan schoolId."
+    },
+    "/academicYears/{academicYearId}": {
+      "schema": { "$ref": "#/entities/AcademicYearRecord" },
+      "description": "Koleksi tahun ajaran kustom per sekolah."
+    },
+    "/holidays/{holidayId}": {
+      "schema": { "$ref": "#/entities/Holiday" },
+      "description": "Koleksi hari libur per sekolah dengan ID komposit schoolId_YYYY-MM-DD."
+    },
+    "/qrTokens/{tokenId}": {
+      "schema": { "$ref": "#/entities/QrToken" },
+      "description": "Koleksi token QR terisolasi per sekolah untuk pengembangan fitur QR tahap berikutnya."
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/TeacherRecord" },
+      "description": "Koleksi direktori guru dan kepala sekolah per schoolId."
+    },
+    "/invitations/{inviteId}": {
+      "schema": { "$ref": "#/entities/StaffInvitation" },
+      "description": "Koleksi undangan penautan akun Google/Email atau kode undangan untuk Guru dan Kepala Sekolah."
+    },
+    "/joinRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SchoolJoinRequest" },
+      "description": "Koleksi permintaan bergabung guru berdasarkan schoolId yang disetujui Admin Sekolah atau Kepala Sekolah."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ABSENSI SEKOLAH",
+  "description": "Aplikasi manajemen absensi Taman Kanak-Kanak (TK) modern dengan laporan bulanan otomatis, kontrol peran admin & guru, serta penyimpanan permanen Firebase.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
