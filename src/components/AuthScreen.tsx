@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { User } from 'firebase/auth';
 import {
   ArrowLeft,
@@ -436,7 +436,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     />
                     <img
                       src={`${import.meta.env.BASE_URL}assets/aistudio/Colorful_SADIP_School_Welcome_Banner_0d2957d3.png`}
-                      alt="Selamat Datang di SADIP â€” Sistem Absensi Digital Praktis, Absensi Mudah, Cepat, dan Praktis."
+                      alt="Selamat Datang di SADIP — Sistem Absensi Digital Praktis, Absensi Mudah, Cepat, dan Praktis."
                       width={1672}
                       height={941}
                       decoding="async"
@@ -453,7 +453,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                       Selamat Datang di SADIP
                     </p>
                     <p className="text-sm font-semibold text-emerald-700">
-                      Sistem Absensi Digital Praktis Â· Absensi Mudah, Cepat, dan Praktis.
+                      Sistem Absensi Digital Praktis · Absensi Mudah, Cepat, dan Praktis.
                     </p>
                   </div>
                 )}
@@ -463,7 +463,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
               <div className="border-t border-slate-200 bg-white px-5 py-5 sm:px-8 sm:py-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
                 <div className="space-y-1 max-w-2xl">
                   <h1 className="font-display text-lg sm:text-xl font-bold text-slate-900 text-balance">
-                    Selamat Datang di SADIP â€” Sistem Absensi Digital Praktis
+                    Selamat Datang di SADIP — Sistem Absensi Digital Praktis
                   </h1>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                     Kelola kehadiran siswa TK, PAUD, KB, dan RA secara manual maupun pemindaian QR Code, lengkapi kalender hari efektif, serta unduh rekap otomatis dalam hitungan detik.
@@ -517,7 +517,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                   </button>
                 </p>
                 <p className="text-slate-500">
-                  Data Sekolah Terisolasi Â· Verifikasi Email &amp; Persetujuan Super Admin
+                  Data Sekolah Terisolasi · Verifikasi Email &amp; Persetujuan Super Admin
                 </p>
               </div>
             </div>
@@ -527,7 +527,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
-                <p className="text-xs font-semibold text-emerald-700">SADIP Â· Sistem Absensi Digital Praktis</p>
+                <p className="text-xs font-semibold text-emerald-700">SADIP · Sistem Absensi Digital Praktis</p>
                 <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-0.5 text-balance">
                   Dirancang Ramah Guru dan Pengelola Sekolah TK &amp; PAUD
                 </h2>
@@ -594,7 +594,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <SadipLogo className="w-5 h-5 shrink-0" />
               <span className="font-display font-bold text-slate-900">SADIP</span>
-              <span aria-hidden="true">Â·</span>
+              <span aria-hidden="true">·</span>
               <span className="font-semibold text-emerald-700">Sistem Absensi Digital Praktis</span>
             </div>
             <OfficialFooterNotice className="sm:ml-auto" />
@@ -631,7 +631,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           </h2>
         </div>
         <p className="text-xs text-slate-600">
-          <span className="font-semibold text-emerald-700">SADIP (Sistem Absensi Digital Praktis)</span> â€” Absensi Mudah, Cepat, dan Praktis. Lengkapi data resmi sekolah Anda; setelah verifikasi email, pendaftaran akan ditinjau Super Admin sebelum diaktifkan.
+          <span className="font-semibold text-emerald-700">SADIP (Sistem Absensi Digital Praktis)</span> — Absensi Mudah, Cepat, dan Praktis. Lengkapi data resmi sekolah Anda; setelah verifikasi email, pendaftaran akan ditinjau Super Admin sebelum diaktifkan.
         </p>
       </div>
 
@@ -854,7 +854,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             ) : (
               <div className="w-full h-full bg-gradient-to-br from-emerald-50 via-white to-sky-50 flex flex-col items-center justify-center p-6 text-center gap-3">
                 <SadipLogo className="w-24 h-24" />
-                <p className="text-sm font-semibold text-slate-800">SADIP Â· Sistem Absensi Digital Praktis</p>
+                <p className="text-sm font-semibold text-slate-800">SADIP · Sistem Absensi Digital Praktis</p>
               </div>
             )}
           </div>
@@ -896,7 +896,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                     <span>Kembali ke Halaman Depan</span>
                   </button>
                   <p className="text-xs font-semibold text-emerald-700">
-                    SADIP Â· Sistem Absensi Digital Praktis Â· Portal Admin, Kepala Sekolah &amp; Guru
+                    SADIP · Sistem Absensi Digital Praktis · Portal Admin, Kepala Sekolah &amp; Guru
                   </p>
                   <h2 className="font-display text-2xl font-bold text-slate-900">
                     Masuk atau Aktivasi Akun
@@ -1215,7 +1215,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
                         <p className="text-sm font-bold text-slate-900">{inv.schoolName}</p>
                         <p className="text-xs text-slate-600 mt-0.5">
                           Peran:{' '}
-                          <span className="font-semibold">{getRoleLabelIndonesia(inv.role)}</span> Â·
+                          <span className="font-semibold">{getRoleLabelIndonesia(inv.role)}</span> ·
                           Nama: {inv.teacherName}
                         </p>
                         {inv.role === 'teacher' && (
@@ -1536,7 +1536,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
         <div className="flex items-center gap-2">
           <SadipLogo className="w-4 h-4 shrink-0" />
           <span className="font-display font-bold text-slate-700">SADIP</span>
-          <span aria-hidden="true">Â·</span>
+          <span aria-hidden="true">·</span>
           <span className="font-semibold text-emerald-700">Sistem Absensi Digital Praktis</span>
         </div>
         <OfficialFooterNotice className="sm:ml-auto" />
